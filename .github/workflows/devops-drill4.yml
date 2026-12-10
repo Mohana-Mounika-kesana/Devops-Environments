@@ -13,6 +13,6 @@ jobs:
           echo "checking runner network information .."
           ip route get 1.1.1.1
           echo "GitHub Runner IP identified."
-          runner_ip=$(ip route get 1.1.1.1 | awk ' for(i=1;i<=NF;i++){if($i=="src"){print $(i+1)}}')
+          runner_ip=$(ip -4 route get 1.1.1.1 | awk ' for(i=1;i<=NF;i++){if($i=="src"){print $(i+1)}}')
           echo "Runner IP: $runner_ip"
           echo "Runner IP retrieval complete. $runner_ip"
