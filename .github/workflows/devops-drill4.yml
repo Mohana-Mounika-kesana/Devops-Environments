@@ -32,10 +32,10 @@ jobs:
       - name: Test Application Connectivity
         run: |
           echo "Testing localhost....."
-          curl -sS -o /dev/null -w "Http Status: %{http_code}\n" http://127.0.0.1:8080
+          curl -sS -o /dev/null -w "Http Status: %{http_code}\n" http://127.0.0.1:8080/api/calculator/calculate
           echo "Testing Runner Network Ip...."
           runner_ip=$(ip -4 route get 1.1.1.1 | awk '{print $7; exit}')
-          curl -sS -o /dev/null -w "Http Status: %{http_code}\n"  http://$runner_ip:8080
+          curl -sS -o /dev/null -w "Http Status: %{http_code}\n"  http://$runner_ip:8080/api/calculator/calculate
           
       - name: Identify GitHub Runner IP
         run: |
