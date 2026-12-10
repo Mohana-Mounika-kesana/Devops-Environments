@@ -8,16 +8,29 @@ jobs:
     name: Get GitHub Runner IP
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: set up java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+      - name: Build Calculator
+        run: mvn clean package -DskipTests
+      - name: Start Application
+        run: |
+          nohup java -jar target/*.jar > app.log 2>&1 &
+          echo $! >app.pid
+          echo "Application started with PID $(cat app.pid)"
       - name: Identify GitHub Runner IP
         run: |
           echo "checking runner network information .."
           ip route get 1.1.1.1
           echo "GitHub Runner IP identified."
-          runner_ip=$(ip -4 route 1.1.1.1 | awk '{
-            for(i=1;i<=NF;i++)
-            {if($i=="src")
-            {print $(i+1)
-            exit
-            }}}')
+          runner_ip=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++){if($i=="src"){print $(i+1)}}}')
           echo "Runner IP: $runner_ip"
           echo "Runner IP retrieval complete. $runner_ip"
+          echo "public IP of the runner: $runner_ip"
+          curl ifconfig.me
+        
