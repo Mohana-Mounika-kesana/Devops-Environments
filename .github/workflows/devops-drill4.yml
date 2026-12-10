@@ -31,7 +31,7 @@ jobs:
       - name: Check Listening Port background
         run: |
           echo "checking listening Tcp Ports..."
-          ss -lntp
+          ss -lntp | GREP 8080
       # - name: Test Application Connectivity
       #   run: |
       #     echo "Testing localhost....."
