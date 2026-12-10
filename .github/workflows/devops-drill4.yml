@@ -25,6 +25,10 @@ jobs:
           echo "Application started with PID $(cat app.pid)"
           sleep 10 
           cat app.log
+      - name: Check Listening Port background
+        run: |
+          echo "checking listening Tcp Ports..."
+          ss -lntp
       - name: Identify GitHub Runner IP
         run: |
           echo "checking runner network information .."
