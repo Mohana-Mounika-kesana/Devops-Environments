@@ -23,6 +23,8 @@ jobs:
           nohup java -jar target/*.jar > app.log 2>&1 &
           echo $! >app.pid
           echo "Application started with PID $(cat app.pid)"
+          sleep 10 
+          cat app.log
       - name: Identify GitHub Runner IP
         run: |
           echo "checking runner network information .."
