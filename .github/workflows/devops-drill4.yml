@@ -1,0 +1,18 @@
+name: GET GITHUB RUNNER IP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  get-ip:
+    name: Get GitHub Runner IP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Identify GitHub Runner IP
+        run: |
+          echo "checking runner network information .."
+          ip route get 1.1.1.1
+          echo "GitHub Runner IP identified."
+          runner_ip=$(ip route get 1.1.1.1 | awk ' for(i=1;i<=NF;i++){if($i=="src"){print $(i+1)}}')
+          echo "Runner IP: $runner_ip"
+          echo "Runner IP retrieval complete. $runner_ip"
