@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator - React</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .calculator-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .calculator {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            width: 320px;
+        }
+
+        .display {
+            background: #333;
+            color: #fff;
+            font-size: 2.5em;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: right;
+            margin-bottom: 20px;
+            word-wrap: break-word;
+            word-break: break-all;
+            min-height: 60px;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.9em;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn {
+            background: #444;
+            color: #fff;
+        }
+
+        .btn:hover {
+            background: #555;
+        }
+
+        .btn-operator {
+            background: #667eea;
+            color: #fff;
+        }
+
+        .btn-operator:hover {
+            background: #764ba2;
+        }
+
+        .btn-equals {
+            background: #51cf66;
+            color: #fff;
+        }
+
+        .btn-equals:hover {
+            background: #37b24d;
+        }
+
+        .btn-function {
+            background: #ff6b6b;
+            color: #fff;
+        }
+
+        .btn-function:hover {
+            background: #ee5a52;
+        }
+
+        .history-section {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            width: 250px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .history-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: #333;
+            color: #fff;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .no-history {
+            color: #888;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .loading {
+            color: #667eea;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-container {
+                flex-direction: column;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .calculator, .history-section {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const API_BASE_URL = 'http://localhost:8080/api/calculator';
+
+        function Calculator() {
+            const [display, setDisplay] = useState('0');
+            const [previousValue, setPreviousValue] = useState(null);
+            const [operation, setOperation] = useState(null);
+            const [waitingForNewValue, setWaitingForNewValue] = useState(false);
+            const [history, setHistory] = useState([]);
+            const [error, setError] = useState('');
+            const [loading, setLoading] = useState(false);
+
+            const handleNumber = (num) => {
+                setError('');
+                if (waitingForNewValue) {
+                    setDisplay(String(num));
+                    setWaitingForNewValue(false);
+                } else {
+                    setDisplay(display === '0' ? String(num) : display + num);
+                }
+            };
+
+            const handleDecimal = () => {
+                setError('');
+                if (!display.includes('.')) {
+                    setDisplay(display + '.');
+                }
+            };
+
+            const handleOperation = (op) => {
+                setError('');
+                const currentValue = parseFloat(display);
+
+                if (previousValue === null) {
+                    setPreviousValue(currentValue);
+                } else if (operation) {
+                    handleEquals(operation, previousValue, currentValue);
+                    return;
+                }
+
+                setOperation(op);
+                setWaitingForNewValue(true);
+            };
+
+            const handleEquals = async (op = operation, prev = previousValue, curr = parseFloat(display)) => {
+                setError('');
+                setLoading(true);
+
+                if (!op || prev === null) {
+                    setLoading(false);
+                    return;
+                }
+
+                try {
+                    let result;
+                    
+                    if (op === '^') {
+                        result = Math.pow(prev, curr);
+                    } else if (op === '√') {
+                        if (curr < 0) {
+                            setError('Cannot calculate square root of negative number');
+                            setLoading(false);
+                            return;
+                        }
+                        result = Math.sqrt(curr);
+                    } else {
+                        const response = await fetch(`${API_BASE_URL}/calculate`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ operand1: prev, operator: op, operand2: curr })
+                        });
+
+                        if (!response.ok) {
+                            const errorData = await response.json();
+                            setError(errorData.message || 'Calculation error');
+                            setLoading(false);
+                            return;
+                        }
+
+                        const data = await response.json();
+                        result = data.result;
+                    }
+
+                    const historyEntry = `${prev} ${op} ${curr} = ${result}`;
+                    setHistory([historyEntry, ...history.slice(0, 9)]);
+                    setDisplay(String(result));
+                    setPreviousValue(null);
+                    setOperation(null);
+                    setWaitingForNewValue(true);
+                } catch (err) {
+                    setError('Backend connection failed. Check if server is running.');
+                    console.error(err);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handleClear = () => {
+                setDisplay('0');
+                setPreviousValue(null);
+                setOperation(null);
+                setWaitingForNewValue(false);
+                setError('');
+            };
+
+            const handleSquareRoot = () => {
+                setError('');
+                const currentValue = parseFloat(display);
+                if (currentValue < 0) {
+                    setError('Cannot calculate square root of negative number');
+                    return;
+                }
+                setDisplay(String(Math.sqrt(currentValue)));
+                setWaitingForNewValue(true);
+            };
+
+            return (
+                <div className="calculator-container">
+                    <div className="calculator">
+                        <div className="display">{loading ? '...' : display}</div>
+                        {error && <div className="error-message">{error}</div>}
+
+                        <div className="buttons-grid">
+                            <button className="btn btn-function" onClick={handleClear}>C</button>
+                            <button className="btn btn-function" onClick={handleSquareRoot}>√</button>
+                            <button className="btn btn-operator" onClick={() => handleOperation('%')}>%</button>
+                            <button className="btn btn-operator" onClick={() => handleOperation('/')}>/</button>
+
+                            <button className="btn" onClick={() => handleNumber(7)}>7</button>
+                            <button className="btn" onClick={() => handleNumber(8)}>8</button>
+                            <button className="btn" onClick={() => handleNumber(9)}>9</button>
+                            <button className="btn btn-operator" onClick={() => handleOperation('*')}>*</button>
+
+                            <button className="btn" onClick={() => handleNumber(4)}>4</button>
+                            <button className="btn" onClick={() => handleNumber(5)}>5</button>
+                            <button className="btn" onClick={() => handleNumber(6)}>6</button>
+                            <button className="btn btn-operator" onClick={() => handleOperation('-')}>-</button>
+
+                            <button className="btn" onClick={() => handleNumber(1)}>1</button>
+                            <button className="btn" onClick={() => handleNumber(2)}>2</button>
+                            <button className="btn" onClick={() => handleNumber(3)}>3</button>
+                            <button className="btn btn-operator" onClick={() => handleOperation('+')}>+</button>
+
+                            <button className="btn" onClick={() => handleNumber(0)} style={{gridColumn: 'span 2'}}>0</button>
+                            <button className="btn" onClick={handleDecimal}>.</button>
+                            <button className="btn btn-operator" onClick={() => handleOperation('^')}>^</button>
+                            <button className="btn btn-equals" onClick={() => handleEquals()}>= </button>
+                        </div>
+                    </div>
+
+                    <div className="history-section">
+                        <h3>History</h3>
+                        <div className="history-list">
+                            {history.length === 0 ? (
+                                <p className="no-history">No calculations yet</p>
+                            ) : (
+                                history.map((item, index) => (
+                                    <div key={index} className="history-item">{item}</div>
+                                ))
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<Calculator />, document.getElementById('root'));
+    </script>
+</body>
+</html>

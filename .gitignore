@@ -1,7 +1,12 @@
 .env
 target/
+node_modules/
+calculator-frontend/build/
+calculator-frontend/coverage/
 *.log
 *.class
 .idea/
 *.iml
 .vscode/
+.DS_Store
+Thumbs.db
