@@ -1,0 +1,14 @@
+name: Docker Day 1 - introduction
+on: 
+  workflow_dispatch: 
+jobs:
+  docker-practice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check Docker Version
+        run: docker --version
+      - name: check Docker Information
+        run: docker info 
+      - name: run hello world container
+        run: docker run hello-world
+      
