@@ -16,7 +16,7 @@ jobs:
       - name: List Running Containers
         run: docker ps
       - name: List All Containers which even stopped
-        run: docker ps -a background
+        run: docker ps -a 
       - name: Inspect Docker Image
         run: docker image inspect hello-world
         
