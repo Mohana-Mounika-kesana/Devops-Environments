@@ -1,0 +1,31 @@
+name: Container LifeCycle
+on:
+  workflow_dispatch: 
+jobs:
+  nginx_practice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: pull nginx Image
+        run: docker pull nginx
+      - name: run nginx container
+        run: docker run -d --name my-nginx nginx
+      - name: Check running Container
+        run: docker ps
+      - name: Inspect Container
+        run: docker inspect my-nginx
+      - name: stop container
+        run: docker stop my-nginx
+      - name: check stopped container
+        run: docker ps -a
+      - name: Start container
+        run: docker start my-nginx
+      - name: verify Running container
+        run: docker ps 
+      - name: remove Container
+        run: |
+          docker stop my-nginx
+          docker rm my-nginx
+      - name: verify Running container
+        run: docker ps -a
+  
+    
