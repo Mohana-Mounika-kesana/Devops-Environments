@@ -21,7 +21,7 @@ jobs:
       - name: Start Application
         run: |
           nohup java -jar target/*.jar \
-            --server.address=0.0.0.0 \
+            --server.address=127.0.0.1 \
             --server.port=8081 \
             > app.log 2>&1 &
           echo $! > app.pid
