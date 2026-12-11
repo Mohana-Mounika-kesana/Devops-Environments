@@ -11,4 +11,13 @@ jobs:
         run: docker info 
       - name: run hello world container
         run: docker run hello-world
+      - name: List Docker Images
+        run: docker images
+      - name: List Running Containers
+        run: docker ps
+      - name: List All Containers which even stopped
+        run: docker ps -a background
+      - name: Inspect Docker Image
+        run: docker image inspect hello-world
+        
       
