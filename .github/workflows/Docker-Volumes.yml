@@ -20,6 +20,6 @@ jobs:
         run: |
           docker run --rm  -v my-data:/data alpine cat /data/message.txt
       - name: Inspect Docker Volume 
-        run: docker volume inspect 
+        run: docker volume inspect my-data
       - name: Remove Docker Volume
         run: docker volume rm my-data 
