@@ -17,4 +17,9 @@ jobs:
         run: mvn clean package -DskipTests
       - name: Check Generated JAR
         run: ls -lh target/*.jar
+      - name: Upload jar files
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-jar
+          path: target/*.jar
         
