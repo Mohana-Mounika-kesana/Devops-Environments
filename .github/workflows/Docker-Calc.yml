@@ -30,6 +30,14 @@ jobs:
         run: docker run -d   --name calculator-container -p 8080:80  calculator-app:1.0 
       - name: Check running docker 
         run: docker ps
+      - name: Check application logs
+        run: docker logs calculator-container 
+      - name: Test Calculator Api 
+        run: |
+          sleep 10 
+          curl -i -x POST http://localhost:8080/api/calculator/calculate \
+           -H "Content-Type: application\json" \
+           -d '{"operand1":7,"operator":"-","operand2":6}'
         
       
         
