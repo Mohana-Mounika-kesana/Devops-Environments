@@ -1,0 +1,19 @@
+name:   Port Networking uaing nginx
+on: 
+  workflow_dispatch: 
+jobs:
+  docker-networking:
+    runs-on: ubuntu-latest
+    steps:
+      - name: pull nginx image
+        run: docker pull nginx
+      - name: run nginx with port mapping 
+        run: docker run -d --name my-nginx nginx -p 8080:80 nginx
+      - name: check running container
+        run: docker ps
+      - name: Test Nginx Connection
+        run: curl http://localhost:8080
+      - name: stop Nginx
+        run: docker stop my-nginx
+      - name: Remove nginx container
+        run: docker rm my-nginx
