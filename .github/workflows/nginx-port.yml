@@ -1,4 +1,4 @@
-name:   Port Networking uaing nginx
+name:   Port Networking using nginx
 on: 
   workflow_dispatch: 
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - name: Check Nginx Logs
         run: docker logs my-nginx
       - name: test nginx connection
-        run: curl.exe -v http://localhost:8080
+        run: curl -v http://localhost:8080
      
       - name: check running container
         run: docker ps
