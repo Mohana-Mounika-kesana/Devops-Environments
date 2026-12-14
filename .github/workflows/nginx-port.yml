@@ -8,7 +8,7 @@ jobs:
       - name: pull nginx image
         run: docker pull nginx
       - name: run nginx with port mapping 
-        run: docker run -d --name my-nginx nginx -p 8080:80 nginx
+        run: docker run -d --name my-nginx  -p 8080:80 nginx
       - name: Check Container Status
         run: docker ps -a
       - name: Check port mapping
