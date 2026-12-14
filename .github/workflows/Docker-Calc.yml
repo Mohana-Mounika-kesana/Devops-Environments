@@ -1,0 +1,20 @@
+name: Docker-Calculator-Build
+on: 
+  workflow_dispatch:
+jobs:
+  build-before-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Set up java
+        uses: actions/java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: build calculator
+        run: mvn clean package -DskipTests
+      - name: Check Generated JAR
+        run: ls -lh target/*.jar
+        
