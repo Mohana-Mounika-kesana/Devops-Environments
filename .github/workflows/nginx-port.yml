@@ -9,6 +9,14 @@ jobs:
         run: docker pull nginx
       - name: run nginx with port mapping 
         run: docker run -d --name my-nginx nginx -p 8080:80 nginx
+      - name: Check Container Status
+        run: docker ps -a
+      - name: Check port mapping
+        run: docker port my-nginx
+      - name: Check Nginx Logs
+        run: docker logs my-nginx
+      - name: Test nginx connection
+        run: curl -v http://localhost:8080
       - name: check running container
         run: docker ps
       - name: Test Nginx Connection
