@@ -35,8 +35,8 @@ jobs:
       - name: Test Calculator Api 
         run: |
           sleep 10 
-          curl -i -x POST http://localhost:8080/api/calculator/calculate \
-           -H "Content-Type: application\json" \
+          curl -i -X POST http://localhost:8080/api/calculator/calculate \
+           -H "Content-Type: application/json" \
            -d '{"operand1":7,"operator":"-","operand2":6}'
         
       
