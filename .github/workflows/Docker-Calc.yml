@@ -28,9 +28,14 @@ jobs:
         run: docker images
       - name: Run Calculator Container
         run: docker run -d   --name calculator-container -p 8080:80  calculator-app:1.0 
+      - name: Check Container Status
+        run: |
+          docker ps -a
+          docker inspect calculator-container --format='Status: {{.State.Status}} ExitCode: {{.State.ExitCode}}'
       - name: Check running docker 
         run: docker ps
       - name: Check application logs
+        if: always()
         run: docker logs calculator-container 
       - name: Test Calculator Api 
         run: |
