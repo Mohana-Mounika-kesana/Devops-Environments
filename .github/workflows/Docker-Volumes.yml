@@ -1,0 +1,25 @@
+name: Docker Volume Execution
+on: 
+  workflow_dispatch:
+jobs:
+  Volumes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Docker Volume
+        run: docker volume create my-data
+      - name: Check Docker Volumes
+        run: docker volume ls
+      - name: Write Data into Volume
+        run: |
+          docker run --name volume-writer -v my-data:/data \ alpine \ sh -c "echo 'hello! Docker volue is working .' > /data/message.txt"
+      - name: Check First Container 
+        run: docker ps -a
+      - name: Remove first container 
+        run: docker rm volume-writer
+      - name: Read Data from Another Container 
+        run: |
+          docker run --rm \ -v my-data:/data \ alpine \ cat \data\message.txt
+      - name: Inspect Docker Volume 
+        run: docker volume inspect 
+      - name: Remove Docker Volume
+        run: docker volume rm my-data 
