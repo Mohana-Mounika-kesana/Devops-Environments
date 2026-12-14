@@ -11,14 +11,14 @@ jobs:
         run: docker volume ls
       - name: Write Data into Volume
         run: |
-          docker run --name volume-writer -v my-data:/data \ alpine \ sh -c "echo 'hello! Docker volue is working .' > /data/message.txt"
+          docker run --name volume-writer -v my-data:/data  alpine sh -c "echo 'hello! Docker volue is working .' > /data/message.txt"
       - name: Check First Container 
         run: docker ps -a
       - name: Remove first container 
         run: docker rm volume-writer
       - name: Read Data from Another Container 
         run: |
-          docker run --rm \ -v my-data:/data \ alpine \ cat \data\message.txt
+          docker run --rm \ -v my-data:/data alpine cat \data\message.txt
       - name: Inspect Docker Volume 
         run: docker volume inspect 
       - name: Remove Docker Volume
