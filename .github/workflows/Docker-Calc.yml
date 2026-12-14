@@ -26,4 +26,11 @@ jobs:
         run: docker build -t calculator-app:1.0 .
       - name: Check docker image
         run: docker images
+      - name: Run Calculator Container
+        run: docker run -d   --name calculator-container -p 8080:80  calculator-app:1.0 
+      - name: Check running docker 
+        run: docker ps
+        
+      
+        
         
