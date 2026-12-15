@@ -72,6 +72,8 @@ jobs:
         run: docker rm -f calculator-container 
       - name: Verify Logs Volume
         run: docker volume ls
+      - name: Read logs from second container
+        run: docker run --rm --name log-reader -v calculator-logs:/data alpine cat /data/application.log
         
         
       
