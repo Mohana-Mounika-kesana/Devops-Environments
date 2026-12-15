@@ -31,6 +31,14 @@ jobs:
       
       - name: Run Calculator Container
         run: docker run -d   --name calculator-container -p 8080:8080 -v calculator-logs:/app/logs calculator-app:1.0 
+     
+      - name: Generate Application Activity
+        run: |
+          curl -i -X POST http://localhost:8080/api/calculator/calculate \
+           -H "Content-Type: application/json" \
+           -d '{"operand1":7,"operator":"-","operand2":6}'
+      - name: Verify log file 
+        run:  docker exec calculator-container ls -lh /app/logs 
       - name: Check java Process
         run: docker exec calculator-container ps
       - name: Check Spring Boot Startup Logs
