@@ -35,7 +35,8 @@ jobs:
         run: docker inspect calculator-container --format='{{json .Mounts}}'
       - name: Check Persistent Application Logs
         run: |
-          docker exec calculator-container ls -lh /app/logs docker exec calculator-container cat /app/logs/application.log
+          docker exec calculator-container ls -lh /app/logs 
+          docker exec calculator-container cat /app/logs/application.log
       - name: Check Container Status
         run: |
           docker ps -a
