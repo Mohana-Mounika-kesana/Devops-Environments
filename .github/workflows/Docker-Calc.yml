@@ -33,6 +33,9 @@ jobs:
         run: docker run -d   --name calculator-container -p 8080:8080 -v calculator-logs:/app/logs calculator-app:1.0 
       - name: Verify Docker Volme Mount 
         run: docker inspect calculator-container --format='{{json .Mounts}}'
+      - name: Check Persistent Application Logs
+        run: |
+          docker exec calculator-container ls -lh /app/logs docker exec calculator-container cat /app/logs/application.log
       - name: Check Container Status
         run: |
           docker ps -a
