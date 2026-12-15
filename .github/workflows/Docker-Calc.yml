@@ -36,7 +36,7 @@ jobs:
       - name: Check Spring Boot Startup Logs
         run: docker logs calculator-container 
       - name: Verify Logging Configuration
-        run: docker exec calculator-container sh -c " unzip -p /app/app.jar BOOT-INF/classes/application.properties"
+        run: docker exec calculator-container sh -c " cd /tmp && jar xf  /app/app.jar BOOT-INF/classes/application.properties && cat BOOT-INF/classes/application.properties "
       - name: Verify Docker Volme Mount 
         run: docker inspect calculator-container --format='{{json .Mounts}}'
       - name: Check Persistent Application Logs
