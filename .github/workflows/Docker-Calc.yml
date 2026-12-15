@@ -31,6 +31,8 @@ jobs:
       
       - name: Run Calculator Container
         run: docker run -d   --name calculator-container -p 8080:8080 -v calculator-logs:/app/logs calculator-app:1.0 
+      - name: Check Spring Boot Startup Logs
+        run: docker logs calculator-container 
       - name: Verify Docker Volme Mount 
         run: docker inspect calculator-container --format='{{json .Mounts}}'
       - name: Check Persistent Application Logs
