@@ -106,6 +106,8 @@ jobs:
       - name: Check application logs
         if: always()
         run: docker logs calculator-container 
+      - name: Stop Calculator Container
+        run:  docker stop calculator-container
       - name: Check Stopped Container
         run: |
           docker inspect calculator-container \
