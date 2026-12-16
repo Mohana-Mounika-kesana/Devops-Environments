@@ -114,6 +114,17 @@ jobs:
            -d '{"operand1":7,"operator":"-","operand2":6}'
       - name: Remove Calculator Container 
         run: docker rm -f calculator-container 
+      - name: Test Actuator Health Endpoint
+        run: |
+          sleep 15
+          docker exec calculator-container \
+          curl -i http://localhost:8080/actuator/health
+ 
+      - name: Check Container Health
+        run: |
+          sleep 15
+          docker inspect calculator-container \
+          --format='{{.State.Health.Status}}'
       - name: Verify Logs Volume
         run: docker volume ls
       - name: Read logs from second container
