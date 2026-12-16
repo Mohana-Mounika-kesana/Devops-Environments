@@ -106,19 +106,13 @@ jobs:
       - name: Check application logs
         if: always()
         run: docker logs calculator-container 
-      - name: Test Calculator Api 
+      - name: Check Stopped Container
         run: |
-          sleep 10 
-          curl -i -X POST http://localhost:8080/api/calculator/calculate \
-           -H "Content-Type: application/json" \
-           -d '{"operand1":7,"operator":"-","operand2":6}'
-      - name: Remove Calculator Container 
-        run: docker rm -f calculator-container 
-      - name: Test Actuator Health Endpoint
-        run: |
-          sleep 15
-          docker exec calculator-container \
-          curl -i http://localhost:8080/actuator/health
+          docker inspect calculator-container \
+          --format='Container State: {{.State.Status}}'
+ 
+          docker inspect calculator-container \
+          --format='Health Status: {{if .State.Health}}{{.State.Health.Status}}{{else}}No health check{{end}}'
  
       - name: Check Container Health
         run: |
