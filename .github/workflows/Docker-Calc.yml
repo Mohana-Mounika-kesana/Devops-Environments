@@ -145,6 +145,11 @@ jobs:
         run: docker volume ls
       - name: Read logs from second container
         run: docker run --rm --name log-reader -v calculator-logs:/data alpine cat /data/application.log
+
+      - name: Create Docker Network
+        run: docker network create calculator-network
+      - name: Verify Docker Network
+        run: docker network ls
         
         
       
