@@ -40,8 +40,9 @@ jobs:
       - name: Check Container Health
         run: |
           sleep 15
-          docker inspect claculator-container \
-          --format='{{state.Health.Status}}'
+          docker inspect calculator-container \
+          --format='{{.State.Health.Status}}'
+          
       - name: Verify Docker Logging Configuration
         run: |
           docker inspect calculator-container --format='{{json .HostConfig.LogConfig}}'
