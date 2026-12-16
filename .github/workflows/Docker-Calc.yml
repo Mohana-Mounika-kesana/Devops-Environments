@@ -35,7 +35,7 @@ jobs:
         run: |
           sleep 15
           docker exec calculator-container \
-          cur -i http:\\localhost:8080\actuator\health
+          curl -i http:\\localhost:8080\actuator\health
       - name: Check Container Health
         run: |
           sleep 15
