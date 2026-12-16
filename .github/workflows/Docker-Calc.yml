@@ -121,6 +121,26 @@ jobs:
           sleep 15
           docker inspect calculator-container \
           --format='{{.State.Health.Status}}'
+
+          
+      - name: Restart the docker 
+        run: docker start calculator-container 
+      - name: Wait for Application
+        run: sleep 20
+      - name: Check Stopped Container
+        run: |
+          docker inspect calculator-container \
+          --format='Container State: {{.State.Status}}'
+ 
+          docker inspect calculator-container \
+          --format='Health Status: {{if .State.Health}}{{.State.Health.Status}}{{else}}No health check{{end}}'
+ 
+      - name: Check Container Health
+        run: |
+          sleep 15
+          docker inspect calculator-container \
+          --format='{{.State.Health.Status}}'
+      
       - name: Verify Logs Volume
         run: docker volume ls
       - name: Read logs from second container
