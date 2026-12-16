@@ -41,7 +41,7 @@ jobs:
            -H "Content-Type: application/json" \
            -d '{"operand1":7,"operator":"-","operand2":6}'
       - name: View Calculator Container Logs
-        run: docker log calculator-container
+        run: docker logs calculator-container
         
       - name: Verify log file 
         run:  docker exec calculator-container ls -lh /app/logs 
