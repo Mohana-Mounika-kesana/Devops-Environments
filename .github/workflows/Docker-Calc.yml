@@ -162,6 +162,12 @@ jobs:
           --name container-two \
           --network calculator-network \
           alpine sh
+      - name: Install Ping Utility
+        run: |
+          docker exec container-one apk add --no-cache iputils
+      - name: Test Container Communication
+        run: |
+          docker exec container-one ping -c 4 container-two
           
         
         
