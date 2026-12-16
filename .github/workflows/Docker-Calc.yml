@@ -176,7 +176,7 @@ jobs:
           docker inspect container-one \
           --format='Container one IP:{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'
           docker inspect container-two \
-          --format='Container two IP:{{range .NetworkSettings .Networks}}{{.IPAddress}}{{end}}
+          --format='Container two IP:{{range .NetworkSettings .Networks}}{{.IPAddress}}{{end}}'
           
           
         
