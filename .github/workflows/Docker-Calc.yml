@@ -49,7 +49,7 @@ jobs:
           docker exec calculator-container ls -lah /app 
           docker exec calculator-container ls -lah /app/logs || true 
       - name: Upload Application Logs
-        uses: action/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: Calculator-application-logs
           path: |
