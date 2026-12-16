@@ -31,7 +31,9 @@ jobs:
       
       - name: Run Calculator Container
         run: docker run -d   --name calculator-container -p 8080:8080 -v calculator-logs:/app/logs  --log-driver=json-file --log-opt max-size=10m --log-opt max-file=3 calculator-app:1.0 
-     
+      - name: Verify Docker Logging Configuration
+        run: |
+          docker inspect calculator-container --format='{{json .HostConfig.LogConfig}}'
       - name: Generate Application Activity
         run: |
          sleep 10 
