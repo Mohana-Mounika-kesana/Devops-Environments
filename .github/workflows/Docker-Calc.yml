@@ -31,6 +31,16 @@ jobs:
       
       - name: Run Calculator Container
         run: docker run -d   --name calculator-container -p 8080:8080 -v calculator-logs:/app/logs  --log-driver=json-file --log-opt max-size=10m --log-opt max-file=3 calculator-app:1.0 
+      - name: Test Actuator Health Endpoint
+        run: |
+          sleep 15
+          docker exec calculator-container \
+          cur -i http:\\localhost:8080\actuator\health
+      - name: Check Container Health
+        run: |
+          sleep 15
+          docker inspect claculator-container \
+          --format='{{state.Health.Status}}'
       - name: Verify Docker Logging Configuration
         run: |
           docker inspect calculator-container --format='{{json .HostConfig.LogConfig}}'
