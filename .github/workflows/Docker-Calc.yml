@@ -30,7 +30,7 @@ jobs:
         run: docker volume create calculator-logs
       
       - name: Run Calculator Container
-        run: docker run -d   --name calculator-container -p 8080:8080 -v calculator-logs:/app/logs calculator-app:1.0 
+        run: docker run -d   --name calculator-container -p 8080:8080 -v calculator-logs:/app/logs  --log-driver=json-file --log-opt max-size=10m --log-opt max-file=3 calculator-app:1.0 
      
       - name: Generate Application Activity
         run: |
