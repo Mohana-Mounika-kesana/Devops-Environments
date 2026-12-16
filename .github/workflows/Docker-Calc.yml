@@ -150,6 +150,19 @@ jobs:
         run: docker network create calculator-network
       - name: Verify Docker Network
         run: docker network ls
+      - name: Start Container 1
+        run: |
+          docker run -dit \
+          --name container-one \
+          --network calculator-network \
+          alpine sh
+      - name: Start Container 2
+        run: |
+          docker run -dit \
+          --name container-two \
+          --network calculator-network \
+          alpine sh
+          
         
         
       
