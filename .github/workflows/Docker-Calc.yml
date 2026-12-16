@@ -45,7 +45,12 @@ jobs:
       - name: Check Latest Docker Logs
         run: docker logs --tail 30 calculator-container 
       - name: Check Application File Logs
-        run: docker exec calculator-container tail -n 30 /app/logs/applicaion.log
+        run: |
+          docker exec calculator-container ls -lah /app 
+          docker exec calculator-container ls -lah /app/logs || true 
+          
+          
+          
         
       - name: Verify log file 
         run:  docker exec calculator-container ls -lh /app/logs 
