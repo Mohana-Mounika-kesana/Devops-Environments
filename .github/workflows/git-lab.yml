@@ -1,0 +1,10 @@
+name: Git Basics lab
+on: workflow_dispatch
+jobs:
+  Git-Basics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Measure the time taking for git clonig
+        run: time git clone https://github.com/Mohana-Mounika-kesana/Devops-Environments.git
+    
+
