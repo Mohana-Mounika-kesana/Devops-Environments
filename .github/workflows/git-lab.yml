@@ -13,5 +13,11 @@ jobs:
           du repo/.git
           du -h repo/.git
           du -sh repo/.git
+      - name: install git-filter
+        run: pip install git-filter-repo
+      - name: Analyse largest file in history
+        run: |
+          cd repo
+          git-filter-repo --analyze
     
 
