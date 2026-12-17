@@ -19,5 +19,7 @@ jobs:
         run: |
           cd repo
           git-filter-repo --analyze
+      - name: Read the analysis files
+        run: cat repo/.git/filter-repo/analysis/path-all-sizes.txt
     
 
