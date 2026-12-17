@@ -10,8 +10,8 @@ jobs:
         run: time git clone https://github.com/${{github.repository}}.git repo
       - name: Check repo size (Disk size)
         run: |
-          du .git
-          du -h .git
-          du -sh .git
+          du repository/.git
+          du -h repository/.git
+          du -sh repository/.git
     
 
